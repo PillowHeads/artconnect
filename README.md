@@ -12,7 +12,7 @@
 
 *Connecting clients and visual artists with structured briefs, transparent milestones, and 1-order-1-escrow payment protection.*
 
-[Live Demo](https://artconnect.vercel.app) · [Report Bug](https://github.com/PillowHeads/artconnect/issues) · [Request Feature](https://github.com/PillowHeads/artconnect/issues)
+[Live Demo](https://artconnect-virid.vercel.app) · [Report Bug](https://github.com/PillowHeads/artconnect/issues) · [Request Feature](https://github.com/PillowHeads/artconnect/issues)
 
 </div>
 
@@ -59,9 +59,3 @@
 - Node.js 18+
 - PostgreSQL database (local or cloud via Neon / Prisma Postgres)
 
-### Local Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/PillowHeads/artconnect.git](https://github.com/PillowHeads/artconnect.git)
-   cd artconnect
