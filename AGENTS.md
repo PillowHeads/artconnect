@@ -1,9 +1,16 @@
 <!-- BEGIN:nextjs-agent-rules -->
+# ArtConnect Project Rules for AI Agents
 
-## This is NOT the Next.js you know
+## Architecture & Protected Directories
+- Stack: Next.js 16 App Router, TypeScript, Tailwind CSS v4, Prisma v6, PostgreSQL.
+- **NEVER** modify, move, rename, or delete anything inside `prisma/`, `src/lib/`, or `src/app/api/`.
+- **NEVER** change `next.config.ts`, `postcss.config.mjs`, or `src/app/globals.css` unless explicitly asked.
+- Keep all existing route paths (`src/app/login/page.tsx`, `src/app/register/page.tsx`, `src/app/explore/page.tsx`, `src/app/artist/[id]/page.tsx`, `src/app/checkout/[id]/page.tsx`, `src/app/orders/page.tsx`, `src/app/orders/[id]/page.tsx`, `src/app/dashboard/artist/page.tsx`, `src/app/dashboard/admin/page.tsx`).
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Data & API Integrity Rules
+- When updating UI from Figma MCP, **preserve all existing `fetch('/api/...')` calls, `localStorage` auth checks (`token` and `user`), state variables, and form submit handlers**.
+- **NEVER** replace dynamic API data with hardcoded mock arrays.
+- Save any exported Figma images/illustrations into `public/images/` and reference them with `/images/filename.png`.
+- Keep all UI text in Bahasa Indonesia matching the ArtConnect SRS.
 
 <!-- END:nextjs-agent-rules -->

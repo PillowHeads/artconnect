@@ -32,81 +32,90 @@ export default function OrderTrackerPage({ params }: { params: Promise<{ id: str
   const currentIndex = STAGES.indexOf(order.status);
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+    <div className="mx-auto w-full max-w-[1280px] pb-20 pt-10">
+      <header className="flex items-start justify-between">
         <div>
-          <span className="text-xs font-mono text-slate-400">{order.id_pesanan}</span>
-          <h1 className="text-2xl font-bold">{order.paket?.nama_paket}</h1>
-          <p className="text-sm text-slate-600">
-            Status Escrow: <strong className="text-emerald-700">{order.pembayaran?.status_escrow}</strong>
+          <p className="text-[11px] font-mono text-[#68716e]">{order.id_pesanan}</p>
+          <h1 className="mt-2 text-[36px] font-semibold leading-[1.45] text-[#202829]">
+            {order.paket?.nama_paket}
+          </h1>
+          <p className="mt-1 text-[13px] text-[#68716e]">
+            Status Escrow:{' '}
+            <strong className="text-[#27634f]">{order.pembayaran?.status_escrow}</strong>
           </p>
         </div>
         {order.no_antrean && (
-          <div className="bg-amber-50 border border-amber-200 text-amber-800 px-5 py-3 rounded-2xl text-center">
-            <span className="text-xs block">Posisi Antrean</span>
-            <strong className="text-2xl">#{order.no_antrean}</strong>
+          <div className="rounded-[10px] border border-[#e3e6df] bg-[#eaf2ed] px-6 py-4 text-center text-[#27634f]">
+            <span className="block text-[12px]">Posisi Antrean</span>
+            <strong className="mt-1 block text-[28px]">#{order.no_antrean}</strong>
           </div>
         )}
-      </div>
+      </header>
 
-      {/* Progress Stepper */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200">
-        <h2 className="font-bold mb-4">Tahapan Pengerjaan</h2>
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+      <section className="mt-8 rounded-[10px] border border-[#e3e6df] bg-white p-6">
+        <h2 className="text-[18px] font-semibold text-[#202829]">Tahapan Pengerjaan</h2>
+        <div className="mt-5 grid grid-cols-6 gap-2">
           {STAGES.map((stage, idx) => (
             <div
               key={stage}
-              className={`p-3 rounded-xl text-center text-xs font-semibold border ${
+              className={`h-[52px] rounded-[8px] border pt-3 text-center text-[12px] font-semibold ${
                 idx <= currentIndex
-                  ? 'bg-emerald-600 text-white border-emerald-600'
-                  : 'bg-slate-50 text-slate-400 border-slate-200'
+                  ? 'border-[#6246ea] bg-[#6246ea] text-white'
+                  : 'border-[#e3e6df] bg-[#faf9f6] text-[#68716e]'
               }`}
             >
-              {stage.replace('_', ' ')}
+              {stage.replaceAll('_', ' ')}
             </div>
           ))}
         </div>
 
         {order.status === 'Menunggu_Konfirmasi' && (
-          <div className="mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex justify-between items-center">
-            <span className="text-sm font-medium text-emerald-900">
+          <div className="mt-6 flex items-center justify-between rounded-[8px] border border-[#b9d0c2] bg-[#eaf2ed] p-4">
+            <span className="text-[13px] font-medium text-[#27634f]">
               Seniman telah mengunggah hasil final. Silakan konfirmasi untuk mencairkan dana escrow.
             </span>
             <button
               onClick={handleComplete}
-              className="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-emerald-700"
+              className="ml-6 h-[46px] shrink-0 rounded-[8px] bg-[#6246ea] px-5 text-[14px] font-semibold text-white"
             >
               Konfirmasi Selesai
             </button>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Riwayat Progres & Pratinjau Ber-Watermark */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
-        <h2 className="font-bold">Riwayat Progres & Pratinjau</h2>
-        {order.progres?.map((p: any) => (
-          <div key={p.id_progres} className="border-l-4 border-emerald-600 pl-4 py-2 space-y-2">
-            <div className="flex justify-between text-sm">
-              <strong>{p.tahap.replace('_', ' ')}</strong>
-              <span className="text-xs text-slate-400">{new Date(p.dibuat_pada).toLocaleString('id-ID')}</span>
-            </div>
-            <p className="text-sm text-slate-600">{p.catatan}</p>
-            {p.pratinjau && (
-              <div className="relative inline-block overflow-hidden rounded-xl border border-slate-200">
-                <img src={p.pratinjau} alt="Preview" className="max-h-64 object-contain" />
-                {order.status !== 'Selesai' && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/20 pointer-events-none">
-                    <span className="text-white/70 font-bold text-xl tracking-widest -rotate-12 select-none">
-                      ARTCONNECT WATERMARK
-                    </span>
+      <section className="mt-8 rounded-[10px] border border-[#e3e6df] bg-white p-6">
+        <h2 className="text-[18px] font-semibold text-[#202829]">Riwayat Progres &amp; Pratinjau</h2>
+        {order.progres?.length ? (
+          <div className="mt-5 space-y-6">
+            {order.progres.map((p: any) => (
+              <div key={p.id_progres} className="border-l-[3px] border-[#6246ea] pl-5">
+                <div className="flex justify-between text-[13px]">
+                  <strong className="text-[#202829]">{p.tahap.replaceAll('_', ' ')}</strong>
+                  <span className="text-[#68716e]">{new Date(p.dibuat_pada).toLocaleString('id-ID')}</span>
+                </div>
+                <p className="mt-2 text-[13px] text-[#68716e]">{p.catatan}</p>
+                {p.pratinjau && (
+                  <div className="relative mt-4 inline-block max-h-[320px] overflow-hidden rounded-[10px] border border-[#e3e6df]">
+                    <img src={p.pratinjau} alt="Preview" className="max-h-[320px] object-contain" />
+                    {order.status !== 'Selesai' && (
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
+                        <span className="select-none -rotate-12 text-[20px] font-bold tracking-widest text-white/70">
+                          ARTCONNECT WATERMARK
+                        </span>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
-            )}
+            ))}
           </div>
-        ))}
-      </div>
+        ) : (
+          <p className="mt-5 text-[13px] text-[#68716e]">
+            Belum ada riwayat progres yang dapat ditampilkan.
+          </p>
+        )}
+      </section>
     </div>
   );
 }

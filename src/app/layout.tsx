@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className="bg-slate-50 text-slate-900 min-h-screen">
+      <body className="bg-[#faf9f6] text-[#18221e] min-h-screen antialiased">
         <Navbar />
-        <main className="max-w-6xl mx-auto px-6 py-8">{children}</main>
+        <main>{children}</main>
       </body>
     </html>
   );
