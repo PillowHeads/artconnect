@@ -218,9 +218,9 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-82px)] w-full border-t border-[#e3e6df] bg-[#faf9f6] text-[#202829]">
+    <div className="flex min-h-[calc(100vh-82px)] w-full flex-col border-t border-[#e3e6df] bg-[#faf9f6] text-[#202829] lg:flex-row">
       {/* 1. LEFT INTERACTIVE SIDEBAR RAIL */}
-      <aside className="flex w-[250px] shrink-0 flex-col border-r border-[#e3e6df] bg-white">
+      <aside className="flex w-full shrink-0 flex-col border-r border-[#e3e6df] bg-white lg:w-[250px]">
         <div className="p-3">
           {/* Home Button */}
           <button
@@ -346,7 +346,7 @@ export default function AdminDashboardPage() {
       </aside>
 
       {/* 2. MAIN CENTER WORKSPACE */}
-      <main className="flex-1 overflow-y-auto px-8 py-7">
+      <main className="flex-1 overflow-y-auto px-4 py-5 lg:px-8 lg:py-7">
         {/* Sub-header breadcrumb bar */}
         <div className="mb-6 flex items-center justify-between border-b border-[#e3e6df] pb-3">
           <div className="flex items-center gap-2 text-[12px] text-[#68716e]">
@@ -778,7 +778,7 @@ export default function AdminDashboardPage() {
 
       {/* 3. RIGHT COLLAPSIBLE HELP / ADMIN ASSISTANT DRAWER */}
       {showHelpDrawer && (
-        <aside className="flex w-[320px] shrink-0 flex-col border-l border-[#e3e6df] bg-white">
+        <aside className="hidden w-[320px] shrink-0 flex-col border-l border-[#e3e6df] bg-white xl:flex">
           <div className="flex items-center justify-between px-5 pt-5">
             <h2 className="text-[16px] font-semibold text-[#202829]">Help &amp; Assistant</h2>
             <button

@@ -6,6 +6,7 @@
 
 html,
 body {
+  overflow-x: hidden;
   background-color: #faf9f6 !important;
   color: #18221e !important;
 }

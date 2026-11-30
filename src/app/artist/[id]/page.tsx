@@ -166,14 +166,14 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
   const slotFull = artist.activeQueue >= artist.max_slot;
 
   return (
-    <div className="mx-auto w-full max-w-[1280px] pb-20 pt-10">
-      <header className="flex items-start justify-between">
+    <div className="mx-auto w-full max-w-[1280px] px-4 pb-20 pt-10 lg:px-0">
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex gap-5">
           <div className="grid size-[88px] shrink-0 place-items-center overflow-hidden rounded-[16px] bg-[#202829] text-[28px] font-bold text-white">
             {artist.nama?.charAt(0) || 'A'}
           </div>
           <div>
-            <h1 className="text-[36px] font-semibold leading-[1.45] text-[#202829]">
+            <h1 className="text-[26px] font-semibold leading-[1.45] text-[#202829] sm:text-[36px]">
               {artist.nama}
             </h1>
             <p className="mt-[-2px] text-[14px] text-[#68716e]">
@@ -239,15 +239,15 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
       </div>
 
       {/* Konten Berdasarkan Tab */}
-      <div className="mt-8 grid grid-cols-[838px_400px] gap-[42px]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[838px_400px] lg:gap-[42px]">
         <div>
           {activeTab === 'portofolio' && (
-            <div className="grid grid-cols-[438px_380px] grid-rows-[194px_194px] gap-[20px]">
+            <div className="grid grid-cols-1 gap-[20px] sm:grid-cols-[438px_380px] sm:grid-rows-[194px_194px]">
               {artist.portofolio?.[0] && (
                 <img
                   src={artist.portofolio[0].gambar_url}
                   alt={artist.portofolio[0].judul}
-                  className="col-span-1 row-span-2 h-[408px] w-[438px] rounded-[10px] object-cover"
+                  className="col-span-1 row-span-2 h-[408px] w-full rounded-[10px] object-cover"
                 />
               )}
               {artist.portofolio?.slice(1, 3).map((item: any) => (
@@ -255,7 +255,7 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                   key={item.id_portofolio}
                   src={item.gambar_url}
                   alt={item.judul}
-                  className="h-[194px] w-[380px] rounded-[10px] object-cover"
+                  className="h-[194px] w-full rounded-[10px] object-cover"
                 />
               ))}
             </div>
@@ -388,7 +388,7 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
       </section>
 
       {selectedPkg && (
-        <section id="brief-form" className="mt-16 grid grid-cols-[720px_372px] gap-7 rounded-[10px]">
+        <section id="brief-form" className="mt-16 grid grid-cols-1 gap-7 rounded-[10px] lg:grid-cols-[720px_372px]">
           <div className="rounded-[10px] border border-[#e3e6df] bg-white p-6">
             <h2 className="text-[24px] font-semibold text-[#202829]">Detail konsep</h2>
             <form onSubmit={handleOrder} className="mt-6 space-y-6">
