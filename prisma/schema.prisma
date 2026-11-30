@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Peran {
+  Artist
+  Client
+  Admin
+}
+
+enum StatusPesanan {
+  Menunggu_Pembayaran
+  Dalam_Antrean
+  Sketsa
+  Pewarnaan
+  Finalisasi
+  Menunggu_Konfirmasi
+  Revisi
+  Sengketa
+  Selesai
+  Dibatalkan
+}
+
+enum StatusEscrow {
+  Menunggu
+  Ditahan
+  Dicairkan
+  Dikembalikan
+}
+
+model Pengguna {
+  id_pengguna   String        @id @default(uuid())
+  nama          String
+  email         String        @unique
+  password_hash String
+  peran         Peran
+  bio           String?
+  max_slot      Int           @default(3)
+  dibuat_pada   DateTime      @default(now())
+  portofolio    Portofolio[]
+  paket         PaketKomisi[]
+  pesanan       Pesanan[]     @relation("ClientOrders")
+}
+
+model Portofolio {
+  id_portofolio String   @id @default(uuid())
+  id_artist     String
+  judul         String
+  gaya_visual   String
+  gambar_url    String
+  artist        Pengguna @relation(fields: [id_artist], references: [id_pengguna])
+}
+
+model PaketKomisi {
+  id_paket      String    @id @default(uuid())
+  id_artist     String
+  nama_paket    String
+  harga         Decimal   @db.Decimal(12, 2)
+  estimasi_hari Int
+  maks_revisi   Int
+  aturan_komisi String
+  artist        Pengguna  @relation(fields: [id_artist], references: [id_pengguna])
+  pesanan       Pesanan[]
+}
+
+model Pesanan {
+  id_pesanan  String           @id
+  id_client   String
+  id_paket    String
+  brief       Json
+  status      StatusPesanan    @default(Menunggu_Pembayaran)
+  no_antrean  Int?
+  tgl_pesan   DateTime         @default(now())
+  client      Pengguna         @relation("ClientOrders", fields: [id_client], references: [id_pengguna])
+  paket       PaketKomisi      @relation(fields: [id_paket], references: [id_paket])
+  pembayaran  Pembayaran?
+  progres     ProgresPesanan[]
+}
+
+model Pembayaran {
+  id_pembayaran String       @id @default(uuid())
+  id_pesanan    String       @unique
+  ref_gateway   String
+  jumlah        Decimal      @db.Decimal(12, 2)
+  status_escrow StatusEscrow @default(Menunggu)
+  pesanan       Pesanan      @relation(fields: [id_pesanan], references: [id_pesanan])
+}
+
+model ProgresPesanan {
+  id_progres  String        @id @default(uuid())
+  id_pesanan  String
+  tahap       StatusPesanan
+  pratinjau   String?
+  catatan     String?
+  dibuat_pada DateTime      @default(now())
+  pesanan     Pesanan       @relation(fields: [id_pesanan], references: [id_pesanan])
+}
